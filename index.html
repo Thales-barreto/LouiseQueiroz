@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louise Queiroz Tattoo | Arte na Pele</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-accent: #d4a574;
+            --color-text: #f5f5f0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--color-accent);
+        }
+        
+        .cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--color-accent);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        .cursor-outline.hover {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(212, 165, 116, 0.1);
+            border-color: transparent;
+        }
+        
+        /* Grain Effect */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 4px;
+        }
+        
+        /* Image Hover Effect */
+        .tattoo-card {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tattoo-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .tattoo-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .tattoo-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .tattoo-card:hover::after {
+            opacity: 1;
+        }
+        
+        .tattoo-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 10;
+        }
+        
+        .tattoo-card:hover .tattoo-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Text Reveal Animation */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .char {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        
+        /* Magnetic Button */
+        .magnetic-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 3rem;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.85rem;
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+        
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--color-accent);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+        
+        .magnetic-btn:hover::before {
+            left: 0;
+        }
+        
+        .magnetic-btn:hover {
+            color: var(--color-bg);
+        }
+        
+        /* Parallax Container */
+        .parallax-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .loader-line {
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            margin-top: 2rem;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--color-accent);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            transform: translateX(0);
+        }
+        
+        /* Gallery Grid */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Floating Elements */
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 40px rgba(212, 165, 116, 0.3);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -3rem;
+            right: 0;
+            color: var(--color-accent);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Grain Overlay -->
+    <div class="grain"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+    
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <h1 class="font-serif text-4xl md:text-6xl text-[#d4a574] italic tracking-wider">Louise Queiroz</h1>
+        <div class="loader-line" id="loaderLine"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-6 mix-blend-difference">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl text-white tracking-widest">LQ<span class="text-[#d4a574]">.</span></a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#gallery" class="nav-link text-sm uppercase tracking-widest text-white hover:text-[#d4a574] transition-colors">Galeria</a>
+                <a href="#about" class="nav-link text-sm uppercase tracking-widest text-white hover:text-[#d4a574] transition-colors">Sobre</a>
+                <a href="#process" class="nav-link text-sm uppercase tracking-widest text-white hover:text-[#d4a574] transition-colors">Processo</a>
+                <a href="#contact" class="nav-link text-sm uppercase tracking-widest text-white hover:text-[#d4a574] transition-colors">Contato</a>
+            </div>
+            <button class="md:hidden text-white" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black z-40 transform translate-x-full transition-transform duration-500 md:hidden flex flex-col items-center justify-center space-y-8">
+        <a href="#gallery" onclick="toggleMenu()" class="font-serif text-3xl text-white hover:text-[#d4a574]">Galeria</a>
+        <a href="#about" onclick="toggleMenu()" class="font-serif text-3xl text-white hover:text-[#d4a574]">Sobre</a>
+        <a href="#process" onclick="toggleMenu()" class="font-serif text-3xl text-white hover:text-[#d4a574]">Processo</a>
+        <a href="#contact" onclick="toggleMenu()" class="font-serif text-3xl text-white hover:text-[#d4a574]">Contato</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Parallax -->
+        <div class="absolute inset-0 z-0">
+            <div class="parallax-wrapper h-full">
+                <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=2560&auto=format&fit=crop" 
+                     alt="Tattoo Studio" 
+                     class="w-full h-full object-cover opacity-40 scale-110"
+                     id="heroImage">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-[#0a0a0a]"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <p class="text-[#d4a574] uppercase tracking-[0.3em] text-sm mb-6 opacity-0" id="heroSubtitle">Arte Permanente</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-9xl text-white mb-8 leading-tight" id="heroTitle">
+                <span class="block overflow-hidden">
+                    <span class="inline-block transform translate-y-full">Louise</span>
+                </span>
+                <span class="block overflow-hidden italic text-[#d4a574]">
+                    <span class="inline-block transform translate-y-full">Queiroz</span>
+                </span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light opacity-0" id="heroText">
+                Transformando sentimentos em arte eterna. Especialista em tatuagens delicadas, florais e fineline que contam sua história.
+            </p>
+            <div class="opacity-0" id="heroCta">
+                <a href="#gallery" class="magnetic-btn">Ver Portfolio</a>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 float-element">
+            <div class="w-[1px] h-20 bg-gradient-to-b from-[#d4a574] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="py-8 border-y border-white/10 overflow-hidden bg-[#0a0a0a]">
+        <div class="flex whitespace-nowrap animate-marquee">
+            <span class="text-6xl md:text-8xl font-serif text-white/5 mx-8">FLORAL</span>
+            <span class="text-6xl md:text-8xl font-serif text-[#d4a574]/20 mx-8 italic">Delicado</span>
+            <span class="text-6xl md:text-8xl font-serif text-white/5 mx-8">FINELINE</span>
+            <span class="text-6xl md:text-8xl font-serif text-[#d4a574]/20 mx-8 italic">Minimalista</span>
+            <span class="text-6xl md:text-8xl font-serif text-white/5 mx-8">BLACKWORK</span>
+            <span class="text-6xl md:text-8xl font-serif text-[#d4a574]/20 mx-8 italic">Artístico</span>
+            <span class="text-6xl md:text-8xl font-serif text-white/5 mx-8">FLORAL</span>
+            <span class="text-6xl md:text-8xl font-serif text-[#d4a574]/20 mx-8 italic">Delicado</span>
+        </div>
+    </div>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+    </style>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-6xl text-white mb-4">Galeria de <span class="italic text-[#d4a574]">Arte</span></h2>
+                    <p class="text-gray-400 max-w-md">Cada tatuagem é uma colaboração única entre artista e cliente. Explore alguns dos meus trabalhos recentes.</p>
+                </div>
+                <div class="mt-6 md:mt-0 flex space-x-4">
+                    <button onclick="filterGallery('all')" class="filter-btn active text-sm uppercase tracking-widest text-[#d4a574] border-b border-[#d4a574] pb-1" data-filter="all">Todos</button>
+                    <button onclick="filterGallery('floral')" class="filter-btn text-sm uppercase tracking-widest text-gray-500 hover:text-white transition-colors pb-1" data-filter="floral">Floral</button>
+                    <button onclick="filterGallery('fineline')" class="filter-btn text-sm uppercase tracking-widest text-gray-500 hover:text-white transition-colors pb-1" data-filter="fineline">Fineline</button>
+                    <button onclick="filterGallery('blackwork')" class="filter-btn text-sm uppercase tracking-widest text-gray-500 hover:text-white transition-colors pb-1" data-filter="blackwork">Blackwork</button>
+                </div>
+            </div>
+
+            <div class="masonry-grid" id="galleryGrid">
+                <!-- Gallery Items -->
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="floral" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?q=80&w=800&auto=format&fit=crop" alt="Floral Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Rosa Selvagem</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Floral • Braço</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="fineline" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?q=80&w=800&auto=format&fit=crop" alt="Fineline Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Minimalista</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Fineline • Pulso</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="blackwork" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=800&auto=format&fit=crop" alt="Blackwork Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Geométrico</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Blackwork • Costas</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="floral" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1542727313-4f3e99aa2568?q=80&w=800&auto=format&fit=crop" alt="Botanical Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Botânica</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Floral • Costela</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="fineline" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?q=80&w=800&auto=format&fit=crop" alt="Lettering Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Caligrafia</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Lettering • Antebraço</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="floral" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1590246130795-2a7d7a747b1e?q=80&w=800&auto=format&fit=crop" alt="Sleeve Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Jardim Secreto</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Floral • Sleeve</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="blackwork" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1475403614135-5f1aa0eb5015?q=80&w=800&auto=format&fit=crop" alt="Mandala Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Mandala</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Blackwork • Ombro</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="fineline" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1612459284970-e8f027596582?q=80&w=800&auto=format&fit=crop" alt="Abstract Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Abstrato</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Fineline • Clavícula</p>
+                    </div>
+                </div>
+
+                <div class="masonry-item tattoo-card cursor-pointer group" data-category="floral" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?q=80&w=800&auto=format&fit=crop" alt="Peony Tattoo" class="w-full h-auto rounded-sm">
+                    <div class="tattoo-info">
+                        <h3 class="font-serif text-xl text-white italic">Peônias</h3>
+                        <p class="text-[#d4a574] text-sm uppercase tracking-wider mt-1">Floral • Coxa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <button class="magnetic-btn" onclick="loadMore()">Carregar Mais</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[#0f0f0f] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#d4a574]/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-[3/4] overflow-hidden rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Louise Queiroz" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 border border-[#d4a574]/30 rounded-sm -z-10"></div>
+                    <div class="absolute -top-6 -left-6 w-48 h-48 bg-[#d4a574]/10 rounded-sm -z-10"></div>
+                </div>
+                
+                <div>
+                    <p class="text-[#d4a574] uppercase tracking-[0.3em] text-sm mb-4">A Artista</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Louise <span class="italic text-[#d4a574]">Queiroz</span></h2>
+                    <div class="space-y-4 text-gray-300 font-light leading-relaxed">
+                        <p>
+                            Com mais de 8 anos de experiência no mundo das tatuagens, desenvolvi um estilo único que combina a delicadeza do fineline com a expressão artística do blackwork. Minha paixão é criar peças que não apenas adornam o corpo, mas contam histórias profundas e significativas.
+                        </p>
+                        <p>
+                            Especializada em botânica, fauna e elementos da natureza, busco em cada sessão transcender a simples técnica para alcançar uma experiência transformadora. Acredito que a tatuagem é uma forma de empoderamento e auto-expressão.
+                        </p>
+                        <p>
+                            Formada em Belas Artes pela UFRJ e com especializações em design botânico, trago para a pele uma sensibilidade artística refinada e um olhar atento aos detalhes que fazem toda a diferença.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center space-x-8">
+                        <div>
+                            <span class="block font-serif text-3xl text-[#d4a574]">500+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Tatuagens</span>
+                        </div>
+                        <div class="w-[1px] h-12 bg-white/20"></div>
+                        <div>
+                            <span class="block font-serif text-3xl text-[#d4a574]">8</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Anos</span>
+                        </div>
+                        <div class="w-[1px] h-12 bg-white/20"></div>
+                        <div>
+                            <span class="block font-serif text-3xl text-[#d4a574]">50k</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Seguidores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-4">O <span class="italic text-[#d4a574]">Processo</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Do conceito à realidade, cada etapa é cuidadosamente planejada para garantir uma experiência única e uma tatuagem perfeita.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="group relative p-8 border border-white/10 hover:border-[#d4a574]/50 transition-colors duration-500">
+                    <span class="absolute -top-4 left-8 font-serif text-6xl text-[#d4a574]/20 group-hover:text-[#d4a574]/40 transition-colors">01</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-xl text-white mb-3">Consulta</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Conversamos sobre sua ideia, referências e o significado por trás da tattoo. Entendo sua visão e personalidade.</p>
+                    </div>
+                </div>
+
+                <div class="group relative p-8 border border-white/10 hover:border-[#d4a574]/50 transition-colors duration-500">
+                    <span class="absolute -top-4 left-8 font-serif text-6xl text-[#d4a574]/20 group-hover:text-[#d4a574]/40 transition-colors">02</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-xl text-white mb-3">Design</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Crio um arte exclusivo baseado em nossa conversa. Ajustes são feitos até que seja exatamente o que você imaginou.</p>
+                    </div>
+                </div>
+
+                <div class="group relative p-8 border border-white/10 hover:border-[#d4a574]/50 transition-colors duration-500">
+                    <span class="absolute -top-4 left-8 font-serif text-6xl text-[#d4a574]/20 group-hover:text-[#d4a574]/40 transition-colors">03</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-xl text-white mb-3">Sessão</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Ambiente acolhedor, música selecionada e técnica impecável. Sua comforto é prioridade durante todo o processo.</p>
+                    </div>
+                </div>
+
+                <div class="group relative p-8 border border-white/10 hover:border-[#d4a574]/50 transition-colors duration-500">
+                    <span class="absolute -top-4 left-8 font-serif text-6xl text-[#d4a574]/20 group-hover:text-[#d4a574]/40 transition-colors">04</span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-xl text-white mb-3">Cuidados</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Orientações completas de pós-operatório e acompanhamento. Estarei disponível para garantir uma cicatrização perfeita.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-[#0f0f0f] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl text-white">Clientes <span class="italic text-[#d4a574]">Satisfeitos</span></h2>
+                <div class="flex space-x-4 mt-6 md:mt-0">
+                    <button onclick="prevTestimonial()" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#d4a574] hover:text-[#d4a574] transition-colors">
+                        ←
+                    </button>
+                    <button onclick="nextTestimonial()" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#d4a574] hover:text-[#d4a574] transition-colors">
+                        →
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden" id="testimonialContainer">
+                <div class="flex transition-transform duration-500" id="testimonialSlider">
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="p-8 border border-white/10 bg-[#0a0a0a]">
+                            <div class="flex text-[#d4a574] mb-4">★★★★★</div>
+                            <p class="text-gray-300 mb-6 italic">"A Louise tem um dom único de transformar ideias vagas em arte preciosa. Minha tattoo de flor de cerejeira superou todas as expectativas. É uma obra de arte viva."</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-[#d4a574]/20 rounded-full flex items-center justify-center text-[#d4a574] font-serif">M</div>
+                                <div class="ml-3">
+                                    <p class="text-white text-sm">Mariana Silva</p>
+                                    <p class="text-gray-500 text-xs">Tatuagem Floral</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="p-8 border border-white/10 bg-[#0a0a0a]">
+                            <div class="flex text-[#d4a574] mb-4">★★★★★</div>
+                            <p class="text-gray-300 mb-6 italic">"Profissionalismo impecável e ambiente acolhedor. O cuidado com os detalhes é impressionante. Já estou planejando a próxima!"</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-[#d4a574]/20 rounded-full flex items-center justify-center text-[#d4a574] font-serif">J</div>
+                                <div class="ml-3">
+                                    <p class="text-white text-sm">João Pedro</p>
+                                    <p class="text-gray-500 text-xs">Blackwork Geométrico</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="p-8 border border-white/10 bg-[#0a0a0a]">
+                            <div class="flex text-[#d4a574] mb-4">★★★★★</div>
+                            <p class="text-gray-300 mb-6 italic">"Minha primeira tatuagem e não poderia ter escolhido melhor. A paciência e dedicação da Louise me deixaram totalmente à vontade. Resultado perfeito!"</p>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-[#d4a574]/20 rounded-full flex items-center justify-center text-[#d4a574] font-serif">A</div>
+                                <div class="ml-3">
+                                    <p class="text-white text-sm">Ana Carolina</p>
+                                    <p class="text-gray-500 text-xs">Fineline Minimalista</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1612459284970-e8f027596582?q=80&w=2000&auto=format&fit=crop" 
+                 alt="Background" 
+                 class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-[#0a0a0a]"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-5xl md:text-7xl text-white mb-6">Pronta para sua <span class="italic text-[#d4a574]">próxima</span> tattoo?</h2>
+            <p class="text-gray-300 text-lg mb-12 max-w-2xl mx-auto">Vamos criar algo único juntos. Agende sua consulta e dê o primeiro passo para eternizar sua história na pele.</p>
+            <a href="#contact" class="magnetic-btn text-lg px-12 py-4">Agendar Consulta</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <p class="text-[#d4a574] uppercase tracking-[0.3em] text-sm mb-4">Contato</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-8">Vamos <span class="italic text-[#d4a574]">Conversar</span></h2>
+                    
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 border border-[#d4a574]/30 flex items-center justify-center text-[#d4a574]">
+                                📍
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium mb-1">Estúdio</h3>
+                                <p class="text-gray-400">Rua das Artes, 123 - Jardim Botânico<br>Rio de Janeiro, RJ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 border border-[#d4a574]/30 flex items-center justify-center text-[#d4a574]">
+                                📧
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium mb-1">Email</h3>
+                                <p class="text-gray-400">contato@louisequeiroz.art</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 border border-[#d4a574]/30 flex items-center justify-center text-[#d4a574]">
+                                📱
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium mb-1">Instagram</h3>
+                                <p class="text-gray-400">@louisequeiroztattoo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#d4a574] hover:text-[#d4a574] transition-colors">IG</a>
+                        <a href="#" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#d4a574] hover:text-[#d4a574] transition-colors">FB</a>
+                        <a href="#" class="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#d4a574] hover:text-[#d4a574] transition-colors">PT</a>
+                    </div>
+                </div>
+
+                <div class="bg-[#0f0f0f] p-8 border border-white/10">
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Nome</label>
+                                <input type="text" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:border-[#d4a574] focus:outline-none transition-colors" placeholder="Seu nome completo">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Email</label>
+                                <input type="email" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:border-[#d4a574] focus:outline-none transition-colors" placeholder="seu@email.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Tipo de Tattoo</label>
+                                <select class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:border-[#d4a574] focus:outline-none transition-colors">
+                                    <option value="" class="bg-[#0f0f0f]">Selecione um estilo</option>
+                                    <option value="floral" class="bg-[#0f0f0f]">Floral</option>
+                                    <option value="fineline" class="bg-[#0f0f0f]">Fineline</option>
+                                    <option value="blackwork" class="bg-[#0f0f0f]">Blackwork</option>
+                                    <option value="other" class="bg-[#0f0f0f]">Outro</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Mensagem</label>
+                                <textarea rows="4" required class="w-full bg-transparent border-b border-white/20 py-3 text-white focus:border-[#d4a574] focus:outline-none transition-colors resize-none" placeholder="Conte-me sobre sua ideia..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full magnetic-btn mt-4">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="font-serif text-2xl text-white tracking-widest mb-4 md:mb-0">LQ<span class="text-[#d4a574]">.</span></div>
+            <p class="text-gray-500 text-sm">© 2024 Louise Queiroz Tattoo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Tattoo Detail" class="w-full h-auto rounded-sm">
+            <div class="mt-6 text-center">
+                <h3 id="modalTitle" class="font-serif text-2xl text-white italic mb-2"></h3>
+                <p id="modalDesc" class="text-[#d4a574] uppercase tracking-wider text-sm"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Loader Animation
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            
+            tl.to('#loaderLine', {
+                width: '200px',
+                duration: 1.5,
+                ease: 'power2.inOut'
+            })
+            .to('#loader', {
+                opacity: 0,
+                duration: 0.8,
+                delay: 0.5,
+                onComplete: () => {
+                    document.getElementById('loader').style.display = 'none';
+                    initAnimations();
+                }
+            });
+        });
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: 'forwards' });
+        });
+
+        // Cursor hover effect
+        document.querySelectorAll('a, button, .tattoo-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+        });
+
+        // Initialize GSAP Animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Animations
+            gsap.to('#heroSubtitle', {
+                opacity: 1,
+                duration: 1,
+                delay: 0.2
+            });
+
+            gsap.to('#heroTitle span span', {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: 'power4.out',
+                delay: 0.4
+            });
+
+            gsap.to('#heroText', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 1
+            });
+
+            gsap.to('#heroCta', {
+                opacity: 1,
+                duration: 1,
+                delay: 1.2
+            });
+
+            // Parallax Hero Image
+            gsap.to('#heroImage', {
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                },
+                y: 200,
+                scale: 1.2
+            });
+
+            // Gallery Items Animation
+            gsap.utils.toArray('.masonry-item').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.masonry-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                if(btn.dataset.filter === category) {
+                    btn.classList.add('text-[#d4a574]', 'border-b', 'border-[#d4a574]');
+                    btn.classList.remove('text-gray-500');
+                } else {
+                    btn.classList.remove('text-[#d4a574]', 'border-b', 'border-[#d4a574]');
+                    btn.classList.add('text-gray-500');
+                }
+            });
+
+            items.forEach(item => {
+                if(category === 'all' || item.dataset.category === category) {
+                    gsap.to(item, { opacity: 1, scale: 1, duration: 0.4, display: 'block' });
+                } else {
+                    gsap.to(item, { opacity: 0, scale: 0.8, duration: 0.4, display: 'none' });
+                }
+            });
+        }
+
+        // Modal Functions
+        function openModal(element) {
+            const img = element.querySelector('img');
+            const title = element.querySelector('h3').textContent;
+            const desc = element.querySelector('p').textContent;
+            
+            document.getElementById('modalImage').src = img.src;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if(!event || event.target.id === 'imageModal' || event.target.classList.contains('close-modal')) {
+                document.getElementById('imageModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const slider = document.getElementById('testimonialSlider');
+        const totalTestimonials = 3;
+
+        function updateSlider() {
+            const width = window.innerWidth >= 1024 ? 33.333 : window.innerWidth >= 768 ? 50 : 100;
+            slider.style.transform = `translateX(-${currentTestimonial * width}%)`;
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateSlider();
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            updateSlider();
+        }
+
+        // Form Submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Mensagem Enviada!';
+                btn.style.background = '#d4a574';
+                btn.style.color = '#0a0a0a';
+                
+                setTimeout(() => {
+                    e.target.reset();
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        }
+
+        // Load More (Simulation)
+        function loadMore() {
+            const grid = document.getElementById('galleryGrid');
+            const template = grid.children[0].cloneNode(true);
+            
+            // Randomize content for demo
+            const categories = ['floral', 'fineline', 'blackwork'];
+            const titles = ['Nova Criação', 'Arte Exclusiva', 'Design Único'];
+            template.dataset.category = categories[Math.floor(Math.random() * categories.length)];
+            template.querySelector('h3').textContent = titles[Math.floor(Math.random() * titles.length)];
+            
+            gsap.fromTo(template, 
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.6 }
+            );
+            
+            grid.appendChild(template);
+        }
+
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
